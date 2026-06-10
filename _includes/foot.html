@@ -66,7 +66,14 @@ $(function () {
     else {
         bp.src = 'http://push.zhanzhang.baidu.com/push.js';
     }
+    bp.onerror = function() {
+        console.error('Failed to load Baidu analytics script: ' + bp.src);
+    };
     var s = document.getElementsByTagName("script")[0];
-    s.parentNode.insertBefore(bp, s);
+    if (s && s.parentNode) {
+        s.parentNode.insertBefore(bp, s);
+    } else {
+        console.error('Cannot insert Baidu analytics script: no script element found');
+    }
 })();
 </script>

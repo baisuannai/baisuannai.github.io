@@ -79,7 +79,11 @@
                         return item;
                     }
                 });
+            } else {
+                console.error("Search data returned error code: " + data.code);
             }
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            console.error("Failed to load search data: " + textStatus + " - " + errorThrown);
         });
 
     });
