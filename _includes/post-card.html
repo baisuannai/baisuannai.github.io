@@ -1,0 +1,22 @@
+<div class="post-list-item">
+    <div class="post-list-item-container">
+        <div class="item-thumb bg-{{ include.post.background }}" style="background-image:url('{{ include.post.background-image }}');"></div>
+        <a href="{{ include.post.url }}">
+            <div class="item-desc">
+                <p>{{ include.post.content | strip_html | strip_newlines | truncate: 100 }}</p>
+            </div>
+        </a>
+        <div class="item-slant reverse-slant bg-{{ include.post.background }}"></div>
+        <div class="item-slant">{% if include.show_label %}<div class="liberxue-title">原创</div>{% endif %}</div>
+        <div class="item-label">
+            <div class="item-title"><a href="{{ include.post.url }}" title="访问 {{ include.post.title }}">{{ include.post.title }}</a></div>
+            <div class="item-meta clearfix">
+                <div class="item-meta-ico bg-ico-book" style="background: url('{{ include.ico_path | default: 'style/images/bg-ico.png' }}') no-repeat;background-size: 40px auto;"></div>
+                <div class="item-meta-cat">
+                    <a href="/tags#{{ include.post.category }}" title="访问 {{ include.post.category }}" data-hover="{{ include.post.category }}">{{ include.post.category }}</a>
+                    <a href="/archives#{{ include.post.date | date: '%Y' }}" title="访问 {{ include.post.date | date: '%Y' }}" data-hover="{{ include.post.date | date: '%F %H:%M' }}">{{ include.post.date | date: "%F %H:%M" }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
