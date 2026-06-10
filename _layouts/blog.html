@@ -214,9 +214,19 @@ var postDirectoryBuild = function() {
         }
         directory.appendChild(root);
     };
-    createPostDirectory(document.getElementById('post-content'),document.getElementById('directory'), true);
+    var articleEl = document.getElementById('post-content');
+    var directoryEl = document.getElementById('directory');
+    if (!articleEl || !directoryEl) {
+        console.error('postDirectoryBuild: missing #post-content or #directory element');
+        return;
+    }
+    createPostDirectory(articleEl, directoryEl, true);
 };
-postDirectoryBuild();
+try {
+    postDirectoryBuild();
+} catch (e) {
+    console.error('postDirectoryBuild failed: ' + e.message);
+}
 </script>
   <script src="//cdn.bootcss.com/highlight.js/9.12.0/highlight.min.js"></script>
 <script >lang=hljs.initHighlightingOnLoad();</script>   
