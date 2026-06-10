@@ -12,23 +12,7 @@
    <div class="post-lists">
 	<div class="post-lists-body">
     {% endif %}
-			<div class="post-list-item">
-					<div class="post-list-item-container">
-					<div class="liberxue-title">
-					{{ post.category }}
-				</div>
-						<div class="item-label">
-							<div class="item-title">
-								<a href="{{ site.url }}{{ post.url }}" title="访问 {{  post.title }}">{{ post.title }}</a>
-							</div>
-							<div class="item-meta clearfix">
-								<div class="item-meta-date">
-									{{ post.date | date: "%F %H:%M:%S "}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="/tags#{{ post.category }}"  data-hover="{{ post.category }}">{{ post.category }} </a>  
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
+			{% include post-list-item.html post=post show_category_label=true %}
 
     {% if forloop.last %}
      </div>

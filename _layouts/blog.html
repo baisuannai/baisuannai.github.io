@@ -8,32 +8,7 @@
     {% include head.html %}
   </head>
 <body class="" gtools_scp_screen_capture_injected="true">
-<header id="header" class="header bg-white">
-    <div class="navbar-container">
-      <a href="/?liberxue" title="访问 {{site.title }}" class="navbar-logo"> <img src="{{ site.url }}/style/images/logo-liberxue.png" alt="{{ site.title }}"> </a>
-        <div class="navbar-menu">
-            {% for link in site.links %}             
-            <a href="{% unless link.external %}{{ site.url }}{% endunless %}{{ link.url }}">{{ link.name }}</a>
-                {% endfor %}
-          </div>
-        <div class="navbar-search" onclick="">
-            <span class="icon-search"></span>
-            <form id="cb-search-btn" role="search">
-         <span class="search-box">
-         <input type="text" class="input" id="cb-search-content" required="true" placeholder="标题 标签..." maxlength="30" autocomplete="off">
-        </span>
-            </form>
-        </div>
-        <div class="navbar-mobile-menu" onclick="">
-            <span class="icon-menu cross"><span class="middle"></span></span>
-            <ul>
-               {% for link in site.links %}           
-                <li><a href="{% unless link.external %}{{ site.url }}{% endunless %}{{ link.url }}">{{ link.name }}</a></li>
-                 {% endfor %}
-            </ul>
-        </div>
-    </div>
-</header>
+{% include header.html %}
 <div class="post-header-thumb bg-white}">
 	<div class="post-header-thumb-op"></div>
 	<div class="post-header-thumb">
@@ -46,25 +21,7 @@
     <a href="#read"> 阅读次数: comments</a> 
 			</div>
             <div class="post-tags">
-                {% unless page.tags == empty %}
-      {% assign tags_list = page.tags %}
-      {% if tags_list.first[0] == null %}
-      {% for tag in tags_list %} 
-          <a href="/tags#{{ tag }}" title="访问{{ tag }}" data-hover="{{ tag }}">
-          {{ tag }} <span>({{ site.tags[tag].size }})</span>
-          {% unless forloop.last %}{% endunless %}
-</a>
-      {% endfor %}
-      {% else %}
-      {% for tag in tags_list %} 
-          <a href="/tags#{{ tag[0] }}" title="访问 {{ tag[0] }}" data-hover="{{tag[0]}}">
-            {{ tag[0] }} <span>({{ tag[1].size }})</span>
-            {% unless forloop.last %}{% endunless %}
-          </a>
-      {% endfor %}
-      {% endif %}
-      {% assign tags_list = nil %}
-    {% endunless %} 
+                {% include tags.html %}
 	</div>
 </div>
 </div></div>
@@ -78,24 +35,7 @@
 	</div>
 	<div id="post-content" class="post-content" itemprop="articleBody">
          <p class="post-tags">
-    {% unless page.tags == empty %}
-      {% assign tags_list = page.tags %}
-      {% if tags_list.first[0] == null %}
-      {% for tag in tags_list %} 
-          <a href="/tags#{{ tag }}" title="访问{{ tag }}" data-hover="{{ tag }}">
-          {{ tag }} <span>({{ site.tags[tag].size }})</span>
-          {% unless forloop.last %}{% endunless %}</a>
-      {% endfor %}
-      {% else %}
-      {% for tag in tags_list %} 
-          <a href="/tags#{{ tag[0] }}" title="访问{{ tag[0] }}"  data-hover="{{ tag[0] }}">
-            {{ tag[0] }} <span>({{ tag[1].size }})</span>
-            {% unless forloop.last %}{% endunless %}
-          </a>
-      {% endfor %}
-      {% endif %}
-      {% assign tags_list = nil %}
-    {% endunless %} 
+    {% include tags.html %}
 </p>
 {{ content }}
 		<p class="post-info">

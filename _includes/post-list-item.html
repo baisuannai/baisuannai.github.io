@@ -1,0 +1,19 @@
+<div class="post-list-item">
+    <div class="post-list-item-container">
+        {% if include.show_category_label %}
+        <div class="liberxue-title">
+            {{ include.post.category }}
+        </div>
+        {% endif %}
+        <div class="item-label">
+            <div class="item-title">
+                <a href="{{ site.url }}{{ include.post.url }}" title="访问 {{ include.post.title }}" data-hover="{{ include.post.title }}">{{ include.post.title }}</a>
+            </div>
+            <div class="item-meta clearfix">
+                <div class="item-meta-date">
+                    <a href="/archives#{{ include.post.date | date: '%Y' }}" data-hover="{{ include.post.date | date: '%F %H:%M:%S ' }}">{{ include.post.date | date: "%F %H:%M:%S " }}</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/tags#{{ include.post.category }}" data-hover="{{ include.post.category }}">{{ include.post.category }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

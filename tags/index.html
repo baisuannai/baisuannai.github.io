@@ -25,21 +25,8 @@ description: "标签分类的博文"
   {{ this_word }} : {{ site.tags[this_word].size }}
    </div>
     {% for post in site.tags[this_word] %}{% if post.title != null %}
-    			<div class="post-list-item" >
-					<div class="post-list-item-container">
-						<div class="item-label">
-							<div class="item-title" >
-								<a href="{{ site.url }}{{ post.url }}" data-hover="{{ post.title }}">{{ post.title }}</a>
-							</div>
-							<div class="item-meta clearfix">
-								<div class="item-meta-date">
-								<a href="/archives#{{ post.date | date: "%Y"}}" data-hover="{{ post.date | date: "%F %H:%M:%S "}}">	{{ post.date | date: "%F %H:%M:%S "}}</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/archives#{{ post.date | date: "%Y"}}" data-hover="{{ post.category }}">{{ post.category }}</a>   
-								</div>
-							</div>
-						</div>
-					</div>
-        </div>  
-          {% endif %}{% endfor %}
+        {% include post-list-item.html post=post %}
+    {% endif %}{% endfor %}
    	</div>
 	</div>
 
